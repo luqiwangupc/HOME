@@ -1,0 +1,64 @@
+{
+  "seed": 0,
+  "algorithm": {
+    "eta0": 0.01,
+    "beta": 0.9,
+    "milestones": [5, 10, 15, 20, 25],
+    "gradient_scale": 10000000.0,
+    "inner_max_iterations": 60,
+    "inner_tolerance": 0.01,
+    "outer_max_iterations": 30,
+    "outer_tolerance_seconds": 0.001,
+    "round_threshold": 0.5
+  },
+  "system": {
+    "bandwidth_hz": 30000000.0,
+    "cycles_per_byte": 750.0,
+    "local_cpu_max_hz": 500000000.0,
+    "edge_cpu_max_hz": 3000000000.0,
+    "cpu_energy_coefficient": 1e-26,
+    "tx_power_max_dbm": 10.0,
+    "noise_power_dbm": -102.0,
+    "local_energy_max_joule": null
+  },
+  "snr": {
+    "min_db": 10.0,
+    "max_db": 40.0
+  },
+  "channel": {
+    "path_loss_at_1m_linear": 0.001,
+    "path_loss_exponent": 2.0,
+    "rician_factor": 5.0,
+    "edge_position_m": null
+  },
+  "data": {
+    "scenario_name": "stored_legacy_tasks",
+    "task_file": "data/user_data.csv",
+    "position_file": "data/UT_LC.csv",
+    "input_size_scale": 1.0
+  },
+  "paths": {
+    "channel_cache_dir": "data/channel_cache",
+    "results_dir": "results"
+  },
+  "experiments": {
+    "default_user_count": 5,
+    "user_counts": [5, 10, 15, 20],
+    "bandwidth_mhz": [10, 20, 30, 40],
+    "tx_power_max_dbm": [5, 10, 15, 20, 25, 30],
+    "local_cpu_max_ghz": [0.4, 0.5, 0.6, 0.7, 0.8],
+    "cycles_per_byte": [500, 750, 1000],
+    "subtask_task_files": {
+      "1": "data/user_data_1.csv",
+      "2-3": "data/user_data.csv",
+      "4-5": "data/user_data_4_5.csv"
+    }
+  },
+  "author_confirmation_required": {
+    "local_energy_max_joule": "论文和原代码均未给出可确认的每设备每子任务本地能量上限。",
+    "edge_position_m": "原代码全局 AP 为 [0,0,5]，实际信道函数却硬编码 [0,0,40]。",
+    "fixed_20_device_scenario": "正文没有保存论文 20 设备图所用的确切样本选择；且 UT_LC.csv 的坐标分组与默认 2--3 子任务 user_data.csv 不一致。",
+    "original_environment": "操作系统、Python、NumPy、其他依赖精确版本及线程数未记录。",
+    "dataset_sample_count": "原始 CSV 有 400 条记录，但正文没有说明实验实际抽样数/规则。"
+  }
+}
